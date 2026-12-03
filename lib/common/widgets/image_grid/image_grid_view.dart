@@ -68,11 +68,13 @@ class ImageGridView extends StatelessWidget {
     required this.picArr,
     this.onViewImage,
     this.fullScreen = false,
+    this.compactSingleWide = false,
   });
 
   final List<ImageModel> picArr;
   final VoidCallback? onViewImage;
   final bool fullScreen;
+  final bool compactSingleWide;
 
   static bool horizontalPreview = Pref.horizontalPreview;
   static final _regex = RegExp(r'/videoV|/dynamicDetail$|/articlePage');
@@ -196,6 +198,7 @@ class ImageGridView extends StatelessWidget {
       padding: const .only(top: 6),
       child: ImageGridBuilder(
         picArr: picArr,
+        compactSingleWide: compactSingleWide,
         onTap: (index) => _onTap(context, index),
         onSecondaryTapUp: enableImgMenu && PlatformUtils.isDesktop
             ? (index, offset) => _showMenu(context, index, offset)

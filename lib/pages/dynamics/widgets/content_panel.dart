@@ -34,6 +34,16 @@ Widget content(
   );
   final moduleDynamic = item.modules.moduleDynamic;
   final pics = moduleDynamic?.major?.opus?.pics;
+  final picArr = pics
+      ?.map(
+        (pic) => ImageModel(
+          width: pic.width,
+          height: pic.height,
+          url: pic.url ?? '',
+          liveUrl: pic.liveUrl,
+        ),
+      )
+      .toList();
   final text =
       moduleDynamic?.desc?.text ?? moduleDynamic?.major?.opus?.summary?.text;
   return Padding(
@@ -116,20 +126,19 @@ Widget content(
                     primary: theme.colorScheme.primary,
                   ),
                 ),
-        if (pics != null && pics.isNotEmpty)
-          ImageGridView(
-            fullScreen: true,
-            picArr: pics
-                .map(
-                  (item) => ImageModel(
-                    width: item.width,
-                    height: item.height,
-                    url: item.url ?? '',
-                    liveUrl: item.liveUrl,
+        if (picArr != null && picArr.isNotEmpty)
+          !isSave && picArr.length == 1
+              ? Obx(
+                  () => ImageGridView(
+                    fullScreen: true,
+                    picArr: picArr,
+                    compactSingleWide: GlobalData().dynCompactMode.value,
                   ),
                 )
-                .toList(),
-          ),
+              : ImageGridView(
+                  fullScreen: true,
+                  picArr: picArr,
+                ),
       ],
     ),
   );
