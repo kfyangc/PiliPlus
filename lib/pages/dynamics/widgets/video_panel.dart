@@ -1,11 +1,17 @@
 // 视频or合集
+import 'dart:math';
+
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/svg/play_icon.dart';
 import 'package:PiliPlus/models/common/badge_type.dart';
+import 'package:PiliPlus/models/dynamics/dyn_video_helper.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
+import 'package:PiliPlus/pages/dynamics/widgets/dyn_video_card_h.dart';
+import 'package:PiliPlus/utils/global_data.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
 Widget videoSeasonWidget(
@@ -19,26 +25,44 @@ Widget videoSeasonWidget(
   // type archive  ugcSeason
   // archive 视频/显示发布人
   // ugcSeason 合集/不显示发布人
-
-  DynamicArchiveModel? video = switch (item.type) {
-    'DYNAMIC_TYPE_AV' => item.modules.moduleDynamic?.major?.archive,
-    'DYNAMIC_TYPE_UGC_SEASON' => item.modules.moduleDynamic?.major?.ugcSeason,
-    'DYNAMIC_TYPE_PGC' ||
-    'DYNAMIC_TYPE_PGC_UNION' => item.modules.moduleDynamic?.major?.pgc,
-    'DYNAMIC_TYPE_COURSES_SEASON' => item.modules.moduleDynamic?.major?.courses,
-    _ => null,
-  };
-
+  final video = extractDynVideo(item);
   if (video == null) {
     return const SizedBox.shrink();
   }
 
-  EdgeInsets padding;
-  if (floor == 1) {
-    padding = const EdgeInsets.symmetric(horizontal: 12);
-  } else {
-    padding = EdgeInsets.zero;
+  final EdgeInsets padding = floor == 1
+      ? const EdgeInsets.symmetric(horizontal: 12)
+      : EdgeInsets.zero;
+
+  final original = _originalVideoWidget(
+    theme: theme,
+    video: video,
+    padding: padding,
+    isDetail: isDetail,
+  );
+
+  if (isSave) {
+    return original;
   }
+
+  return Obx(() {
+    if (!GlobalData().dynCompactMode.value) {
+      return original;
+    }
+    return _compactVideoWidget(
+      item: item,
+      video: video,
+      padding: padding,
+    );
+  });
+}
+
+Widget _originalVideoWidget({
+  required ThemeData theme,
+  required DynamicArchiveModel video,
+  required EdgeInsets padding,
+  required bool isDetail,
+}) {
   return Padding(
     padding: padding,
     child: Column(
@@ -130,4 +154,33 @@ Widget videoSeasonWidget(
       ],
     ),
   );
+}
+
+Widget _compactVideoWidget({
+  required DynamicItemModel item,
+  required DynamicArchiveModel video,
+  required EdgeInsets padding,
+}) {
+  final Widget child;
+  if (video.cover == null) {
+    child = DynVideoCardHContent(
+      item: item,
+      video: video,
+      expandTitle: false,
+    );
+  } else {
+    child = LayoutBuilder(
+      builder: (context, constraints) {
+        final cardHeight = min(
+          100.0,
+          (constraints.maxWidth * 0.48) / Style.aspectRatio,
+        );
+        return SizedBox(
+          height: cardHeight,
+          child: DynVideoCardHContent(item: item, video: video),
+        );
+      },
+    );
+  }
+  return Padding(padding: padding, child: child);
 }
