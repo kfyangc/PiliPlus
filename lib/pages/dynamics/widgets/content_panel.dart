@@ -8,6 +8,7 @@ import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/rich_node_panel.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/extension/selectable_region_ext.dart';
+import 'package:PiliPlus/utils/global_data.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:get/get.dart';
@@ -93,14 +94,27 @@ Widget content(
                           item.modules.moduleDynamic,
                         ),
                 )
-              : TextMore.rich(
+              : isSave
+              ? TextMore.rich(
                   style: floor == 1
                       ? const TextStyle(fontSize: 15)
                       : const TextStyle(fontSize: 14),
                   richNodes,
-                  maxLines: isSave ? null : 6,
+                  maxLines: null,
                   onShowMore: () => PageUtils.pushDynDetail(item, isPush: true),
                   primary: theme.colorScheme.primary,
+                )
+              : Obx(
+                  () => TextMore.rich(
+                    style: floor == 1
+                        ? const TextStyle(fontSize: 15)
+                        : const TextStyle(fontSize: 14),
+                    richNodes,
+                    maxLines: GlobalData().dynCompactMode.value ? 3 : 6,
+                    onShowMore: () =>
+                        PageUtils.pushDynDetail(item, isPush: true),
+                    primary: theme.colorScheme.primary,
+                  ),
                 ),
         if (pics != null && pics.isNotEmpty)
           ImageGridView(
