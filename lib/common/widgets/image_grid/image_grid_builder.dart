@@ -21,7 +21,7 @@ import 'dart:math' as math;
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart'
     show ImageModel;
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show kDebugMode, visibleForTesting;
 import 'package:flutter/gestures.dart'
     show TapGestureRecognizer, LongPressGestureRecognizer;
 import 'package:flutter/rendering.dart'
@@ -54,6 +54,7 @@ class ImageGridBuilder extends RenderObjectWidget {
     required this.onSecondaryTapUp,
     required this.onLongPressStart,
     required this.builder,
+    this.compactSingleWide = false,
   });
 
   final List<ImageModel> picArr;
@@ -62,6 +63,7 @@ class ImageGridBuilder extends RenderObjectWidget {
   final OnShowMenu? onLongPressStart;
   final List<Widget> Function(BuildContext context, ImageGridInfo imageGridInfo)
   builder;
+  final bool compactSingleWide;
 
   @protected
   bool updateShouldRebuild(ImageGridBuilder oldWidget) => true;
@@ -494,10 +496,12 @@ class ImageGridRenderObjectElement extends RenderObjectElement {
   BoxConstraints? _previousLayoutInfo;
   bool _needsBuild = true;
 
-  static ImageGridInfo _calcGridInfo(
+  @visibleForTesting
+  static ImageGridInfo calcGridInfo(
     List<ImageModel> picArr,
-    BoxConstraints layoutInfo,
-  ) {
+    BoxConstraints layoutInfo, {
+    bool compactSingleWide = false,
+  }) {
     final maxWidth = math.min(525.0, layoutInfo.maxWidth);
     double imageWidth;
     double imageHeight;
@@ -514,7 +518,7 @@ class ImageGridRenderObjectElement extends RenderObjectElement {
         final height = img.height;
         final ratioWH = width / height;
         final ratioHW = height / width;
-        imageWidth = ratioWH > 1.45
+        imageWidth = !compactSingleWide && ratioWH > 1.45
             ? maxWidth
             : (ratioWH >= 1 || (height > width && ratioHW < 1.5))
             ? 2 * imageWidth
@@ -545,9 +549,10 @@ class ImageGridRenderObjectElement extends RenderObjectElement {
         assert(layoutInfo == renderObject.layoutInfo);
         built = (widget as ImageGridBuilder).builder(
           this,
-          renderObject.imageGridInfo = _calcGridInfo(
+          renderObject.imageGridInfo = calcGridInfo(
             (widget as ImageGridBuilder).picArr,
             layoutInfo,
+            compactSingleWide: (widget as ImageGridBuilder).compactSingleWide,
           ),
         );
       } catch (e, stack) {

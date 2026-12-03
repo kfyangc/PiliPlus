@@ -4,6 +4,7 @@ import 'package:PiliPlus/models/dynamics/result.dart'
     show DynamicsDataModel, ItemModulesModel;
 import 'package:PiliPlus/pages/main/controller.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
+import 'package:PiliPlus/utils/global_data.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
@@ -69,6 +70,14 @@ List<SettingsModel> get dynSettings => [
     onSelected: (value, setState) => GStorage.setting
         .put(SettingBoxKey.defaultDynamicType, value.index)
         .whenComplete(setState),
+  ),
+  SwitchModel(
+    title: '动态紧凑样式',
+    subtitle: '开启后动态视频统一使用热门横版卡片，正文最多展示3行并折叠，单图最大缩为2/3宽',
+    leading: const Icon(Icons.view_agenda_outlined),
+    setKey: SettingBoxKey.dynCompactMode,
+    defaultVal: false,
+    onChanged: (val) => GlobalData().dynCompactMode.value = val,
   ),
   SwitchModel(
     title: '显示动态互动内容',

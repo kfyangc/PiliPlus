@@ -321,6 +321,11 @@ abstract final class Pref {
     defaultValue: DynamicsTabType.all.index,
   );
 
+  static bool get dynCompactMode => _setting.get(
+    SettingBoxKey.dynCompactMode,
+    defaultValue: false,
+  );
+
   static bool get showDynInteraction =>
       _setting.get(SettingBoxKey.showDynInteraction, defaultValue: true);
 

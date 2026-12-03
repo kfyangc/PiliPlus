@@ -1,7 +1,10 @@
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:get/get.dart';
 
 class GlobalData {
   int imgQuality = Pref.picQuality;
+
+  final RxBool dynCompactMode = Pref.dynCompactMode.obs;
 
   num? coins;
 

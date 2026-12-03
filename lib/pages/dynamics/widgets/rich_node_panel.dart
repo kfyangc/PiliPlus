@@ -12,6 +12,7 @@ import 'package:PiliPlus/models/common/image_preview_type.dart'
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/article/view.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/vote.dart';
+import 'package:PiliPlus/utils/global_data.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/parse_string.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -278,22 +279,32 @@ TextSpan? richNode(
             break;
           case 'RICH_TEXT_NODE_TYPE_VIEW_PICTURE':
             if (i.pics?.isNotEmpty == true) {
+              final picArr = i.pics!
+                  .map(
+                    (item) => ImageModel(
+                      url: item.src ?? '',
+                      width: item.width,
+                      height: item.height,
+                    ),
+                  )
+                  .toList();
               spanChildren
                 ..add(const TextSpan(text: '\n'))
                 ..add(
                   WidgetSpan(
-                    child: ImageGridView(
-                      fullScreen: true,
-                      picArr: i.pics!
-                          .map(
-                            (item) => ImageModel(
-                              url: item.src ?? '',
-                              width: item.width,
-                              height: item.height,
+                    child: !isSave && picArr.length == 1
+                        ? Obx(
+                            () => ImageGridView(
+                              fullScreen: true,
+                              picArr: picArr,
+                              compactSingleWide:
+                                  GlobalData().dynCompactMode.value,
                             ),
                           )
-                          .toList(),
-                    ),
+                        : ImageGridView(
+                            fullScreen: true,
+                            picArr: picArr,
+                          ),
                   ),
                 );
             } else {

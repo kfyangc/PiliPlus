@@ -8,6 +8,7 @@ import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/rich_node_panel.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/extension/selectable_region_ext.dart';
+import 'package:PiliPlus/utils/global_data.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:get/get.dart';
@@ -33,6 +34,16 @@ Widget content(
   );
   final moduleDynamic = item.modules.moduleDynamic;
   final pics = moduleDynamic?.major?.opus?.pics;
+  final picArr = pics
+      ?.map(
+        (pic) => ImageModel(
+          width: pic.width,
+          height: pic.height,
+          url: pic.url ?? '',
+          liveUrl: pic.liveUrl,
+        ),
+      )
+      .toList();
   final text =
       moduleDynamic?.desc?.text ?? moduleDynamic?.major?.opus?.summary?.text;
   return Padding(
@@ -93,29 +104,41 @@ Widget content(
                           item.modules.moduleDynamic,
                         ),
                 )
-              : TextMore.rich(
+              : isSave
+              ? TextMore.rich(
                   style: floor == 1
                       ? const TextStyle(fontSize: 15)
                       : const TextStyle(fontSize: 14),
                   richNodes,
-                  maxLines: isSave ? null : 6,
+                  maxLines: null,
                   onShowMore: () => PageUtils.pushDynDetail(item, isPush: true),
                   primary: theme.colorScheme.primary,
+                )
+              : Obx(
+                  () => TextMore.rich(
+                    style: floor == 1
+                        ? const TextStyle(fontSize: 15)
+                        : const TextStyle(fontSize: 14),
+                    richNodes,
+                    maxLines: GlobalData().dynCompactMode.value ? 3 : 6,
+                    onShowMore: () =>
+                        PageUtils.pushDynDetail(item, isPush: true),
+                    primary: theme.colorScheme.primary,
+                  ),
                 ),
-        if (pics != null && pics.isNotEmpty)
-          ImageGridView(
-            fullScreen: true,
-            picArr: pics
-                .map(
-                  (item) => ImageModel(
-                    width: item.width,
-                    height: item.height,
-                    url: item.url ?? '',
-                    liveUrl: item.liveUrl,
+        if (picArr != null && picArr.isNotEmpty)
+          !isSave && picArr.length == 1
+              ? Obx(
+                  () => ImageGridView(
+                    fullScreen: true,
+                    picArr: picArr,
+                    compactSingleWide: GlobalData().dynCompactMode.value,
                   ),
                 )
-                .toList(),
-          ),
+              : ImageGridView(
+                  fullScreen: true,
+                  picArr: picArr,
+                ),
       ],
     ),
   );
