@@ -1131,4 +1131,7 @@ abstract final class Pref {
 
   static bool get autoWearMedal =>
       _setting.get(SettingBoxKey.autoWearMedal, defaultValue: false);
+
+  static bool get enableLiquidGlass =>
+      _setting.get(SettingBoxKey.enableLiquidGlass, defaultValue: false);
 }
