@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
+import 'package:PiliPlus/common/widgets/liquid_glass/glass_fab.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
@@ -60,6 +61,14 @@ class _LaterPageState extends State<LaterPage>
     super.dispose();
   }
 
+  void _onPlayAllPressed() {
+    if (_baseCtr.isPlayAll.value) {
+      currCtr().toViewPlayAll();
+    } else {
+      _baseCtr.setIsPlayAll(true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.viewPaddingOf(context);
@@ -94,16 +103,15 @@ class _LaterPageState extends State<LaterPage>
                               _baseCtr.setIsPlayAll(
                                 details.localPosition.dx < _baseCtr.dx,
                               ),
-                          child: FloatingActionButton.extended(
-                            onPressed: () {
-                              if (_baseCtr.isPlayAll.value) {
-                                currCtr().toViewPlayAll();
-                              } else {
-                                _baseCtr.setIsPlayAll(true);
-                              }
-                            },
-                            label: const Text('播放全部'),
-                            icon: const Icon(Icons.playlist_play),
+                          child: GlassExtendedFab(
+                            label: '播放全部',
+                            leadingSymbol: 'play.fill',
+                            onPressed: _onPlayAllPressed,
+                            fallback: FloatingActionButton.extended(
+                              onPressed: _onPlayAllPressed,
+                              label: const Text('播放全部'),
+                              icon: const Icon(Icons.playlist_play),
+                            ),
                           ),
                         ),
                       )

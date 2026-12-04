@@ -10,18 +10,24 @@ enum NavigationBarType implements EnumWithLabel {
     '首页',
     Icon(Icons.home_outlined),
     Icon(Icons.home),
+    'house',
+    'house.fill',
     HomePage(),
   ),
   dynamics(
     '动态',
     Icon(CustomIcons.motion_photos_on_outlined),
     Icon(CustomIcons.motion_photos_on),
+    'sparkles',
+    'sparkles',
     DynamicsPage(),
   ),
   mine(
     '我的',
     Icon(Icons.person_outline),
     Icon(Icons.person),
+    'person',
+    'person.fill',
     MinePage(),
   ),
   ;
@@ -30,7 +36,16 @@ enum NavigationBarType implements EnumWithLabel {
   final String label;
   final Icon icon;
   final Icon selectIcon;
+  final String sfSymbol;
+  final String selectedSfSymbol;
   final Widget page;
 
-  const NavigationBarType(this.label, this.icon, this.selectIcon, this.page);
+  const NavigationBarType(
+    this.label,
+    this.icon,
+    this.selectIcon,
+    this.sfSymbol,
+    this.selectedSfSymbol,
+    this.page,
+  );
 }

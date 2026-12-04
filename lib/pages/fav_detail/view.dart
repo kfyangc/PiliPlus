@@ -3,6 +3,7 @@ import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlus/common/widgets/liquid_glass/glass_fab.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/fav.dart';
@@ -85,16 +86,15 @@ class _FavDetailPageState extends State<FavDetailPage>
                               controller.setIsPlayAll(
                                 details.localPosition.dx < controller.dx,
                               ),
-                          child: FloatingActionButton.extended(
-                            onPressed: () {
-                              if (controller.isPlayAll.value) {
-                                controller.toViewPlayAll();
-                              } else {
-                                controller.setIsPlayAll(true);
-                              }
-                            },
-                            label: const Text('播放全部'),
-                            icon: const Icon(Icons.playlist_play),
+                          child: GlassExtendedFab(
+                            label: '播放全部',
+                            leadingSymbol: 'play.fill',
+                            onPressed: _onPlayAllPressed,
+                            fallback: FloatingActionButton.extended(
+                              onPressed: _onPlayAllPressed,
+                              label: const Text('播放全部'),
+                              icon: const Icon(Icons.playlist_play),
+                            ),
                           ),
                         ),
                       )
@@ -129,6 +129,14 @@ class _FavDetailPageState extends State<FavDetailPage>
         );
       },
     );
+  }
+
+  void _onPlayAllPressed() {
+    if (controller.isPlayAll.value) {
+      controller.toViewPlayAll();
+    } else {
+      controller.setIsPlayAll(true);
+    }
   }
 
   Widget _buildHeader(bool enableMultiSelect, ThemeData theme) {

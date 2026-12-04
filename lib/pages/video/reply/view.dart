@@ -2,6 +2,7 @@ import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
+import 'package:PiliPlus/common/widgets/liquid_glass/glass_fab.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/sliver/sliver_floating_header.dart';
@@ -123,24 +124,32 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                 right: kFloatingActionButtonMargin,
                 bottom: kFloatingActionButtonMargin + padding.bottom,
               ),
-              child: FloatingActionButton(
-                heroTag: null,
-                onPressed: () {
-                  feedBack();
-                  controller.onReply(
-                    null,
-                    oid: controller.videoCtr.aid,
-                    replyType: controller.replyType,
-                    mentionItem: controller.mentionItem,
-                  );
-                },
+              child: GlassFab(
+                sfSymbol: 'arrowshape.turn.up.left',
+                onPressed: _onReplyPressed,
                 tooltip: '发表评论',
-                child: const Icon(Icons.reply),
+                fallbackIcon: Icons.reply,
+                fallback: FloatingActionButton(
+                  heroTag: null,
+                  onPressed: _onReplyPressed,
+                  tooltip: '发表评论',
+                  child: const Icon(Icons.reply),
+                ),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  void _onReplyPressed() {
+    feedBack();
+    controller.onReply(
+      null,
+      oid: controller.videoCtr.aid,
+      replyType: controller.replyType,
+      mentionItem: controller.mentionItem,
     );
   }
 

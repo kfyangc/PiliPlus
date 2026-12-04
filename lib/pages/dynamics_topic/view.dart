@@ -3,6 +3,7 @@ import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dynamic_sliver_app_bar/dynamic_sliver_app_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlus/common/widgets/liquid_glass/glass_fab.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -147,26 +148,33 @@ class _DynTopicPageState extends State<DynTopicPage>
             right: kFloatingActionButtonMargin + padding.right,
             bottom: kFloatingActionButtonMargin + padding.bottom,
           ),
-          child: FloatingActionButton.extended(
-            onPressed: () {
-              if (_controller.isLogin) {
-                CreateDynPanel.onCreateDyn(
-                  context,
-                  topic: Pair(
-                    first: int.parse(_controller.topicId),
-                    second: _controller.topicName,
-                  ),
-                );
-              } else {
-                SmartDialog.showToast('账号未登录');
-              }
-            },
-            icon: const Icon(CustomIcons.topic_tag, size: 20),
-            label: const Text('参与话题'),
+          child: GlassExtendedFab(
+            label: '参与话题',
+            leadingSymbol: 'number',
+            onPressed: _onCreateTopicDyn,
+            fallback: FloatingActionButton.extended(
+              onPressed: _onCreateTopicDyn,
+              icon: const Icon(CustomIcons.topic_tag, size: 20),
+              label: const Text('参与话题'),
+            ),
           ),
         ),
       ),
     );
+  }
+
+  void _onCreateTopicDyn() {
+    if (_controller.isLogin) {
+      CreateDynPanel.onCreateDyn(
+        context,
+        topic: Pair(
+          first: int.parse(_controller.topicId),
+          second: _controller.topicName,
+        ),
+      );
+    } else {
+      SmartDialog.showToast('账号未登录');
+    }
   }
 
   Widget _buildAppBar(

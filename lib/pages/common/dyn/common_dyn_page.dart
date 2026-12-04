@@ -2,6 +2,7 @@ import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/widgets/liquid_glass/glass_fab.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -376,9 +377,8 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
     child: replyButton,
   );
 
-  Widget get replyButton => FloatingActionButton(
-    heroTag: null,
-    onPressed: () {
+  Widget get replyButton {
+    void onPressed() {
       try {
         feedBack();
         controller.onReply(
@@ -388,8 +388,19 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
           mentionItem: controller.mentionItem,
         );
       } catch (_) {}
-    },
-    tooltip: '评论',
-    child: const Icon(Icons.reply),
-  );
+    }
+
+    return GlassFab(
+      sfSymbol: 'arrowshape.turn.up.left',
+      onPressed: onPressed,
+      tooltip: '评论',
+      fallbackIcon: Icons.reply,
+      fallback: FloatingActionButton(
+        heroTag: null,
+        onPressed: onPressed,
+        tooltip: '评论',
+        child: const Icon(Icons.reply),
+      ),
+    );
+  }
 }
