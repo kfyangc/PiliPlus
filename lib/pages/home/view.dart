@@ -143,59 +143,56 @@ class _HomePageState extends CommonPageState<HomePage>
     );
   }
 
+  void _onSearchTap() => Get.toNamed(
+    '/search',
+    parameters: _homeController.enableSearchWord
+        ? {'hintText': _homeController.defaultSearch.value}
+        : null,
+  );
+
   Widget searchBar() {
     const borderRadius = BorderRadius.all(Radius.circular(25));
-    final content = InkWell(
-      borderRadius: borderRadius,
-      splashColor: _colorScheme.primaryContainer.withValues(
-        alpha: 0.3,
-      ),
-      onTap: () => Get.toNamed(
-        '/search',
-        parameters: _homeController.enableSearchWord
-            ? {'hintText': _homeController.defaultSearch.value}
-            : null,
-      ),
-      child: Row(
-        children: [
-          const SizedBox(width: 14),
-          Icon(
-            Icons.search_outlined,
-            color: _colorScheme.onSecondaryContainer,
-            semanticLabel: '搜索',
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Obx(
-              () => Text(
-                _homeController.defaultSearch.value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: _colorScheme.outline),
-              ),
+    final rowContent = Row(
+      children: [
+        const SizedBox(width: 14),
+        Icon(
+          Icons.search_outlined,
+          color: _colorScheme.onSecondaryContainer,
+          semanticLabel: '搜索',
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Obx(
+            () => Text(
+              _homeController.defaultSearch.value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: _colorScheme.outline),
             ),
           ),
-          const SizedBox(width: 5),
-        ],
-      ),
+        ),
+        const SizedBox(width: 5),
+      ],
     );
     return Expanded(
       child: SizedBox(
         height: 44,
         child: GlassSurface(
           borderRadius: 25,
+          onTap: _onSearchTap,
           fallback: Material(
             borderRadius: borderRadius,
             color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
-            child: content,
-          ),
-          child: ClipRRect(
-            borderRadius: borderRadius,
-            child: Material(
-              type: .transparency,
-              child: content,
+            child: InkWell(
+              borderRadius: borderRadius,
+              splashColor: _colorScheme.primaryContainer.withValues(
+                alpha: 0.3,
+              ),
+              onTap: _onSearchTap,
+              child: rowContent,
             ),
           ),
+          child: Center(child: rowContent),
         ),
       ),
     );

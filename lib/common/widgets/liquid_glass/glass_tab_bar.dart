@@ -47,13 +47,11 @@ class GlassTabBar extends StatelessWidget {
 
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final tabItems = <TabItem>[
-      for (int i = 0; i < items.length; i++)
+      for (final item in items)
         TabItem(
-          label: items[i].label,
-          sfSymbol: i == selectedIndex
-              ? items[i].selectedSfSymbol
-              : items[i].sfSymbol,
-          badge: _resolveBadge(items[i]),
+          label: item.label,
+          sfSymbol: item.sfSymbol,
+          badge: _resolveBadge(item),
         ),
     ];
 

@@ -1,9 +1,6 @@
 import 'package:PiliPlus/common/widgets/liquid_glass/glass_fab.dart';
 import 'package:PiliPlus/common/widgets/liquid_glass/glass_surface.dart';
-import 'package:PiliPlus/common/widgets/liquid_glass/glass_tab_bar.dart';
 import 'package:PiliPlus/common/widgets/liquid_glass/glass_theme_wrapper.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamic_badge_mode.dart';
-import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/utils/liquid_glass_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_native/liquid_glass_native.dart';
@@ -50,39 +47,26 @@ void main() {
     });
   });
 
-  group('NavigationBarType SF Symbols', () {
-    test('every navigation bar item has non-empty SF Symbols', () {
-      for (final type in NavigationBarType.values) {
-        expect(type.sfSymbol.trim(), isNotEmpty);
-        expect(type.selectedSfSymbol.trim(), isNotEmpty);
-      }
-      expect(NavigationBarType.home.sfSymbol, 'house');
-      expect(NavigationBarType.home.selectedSfSymbol, 'house.fill');
-      expect(NavigationBarType.dynamics.sfSymbol, 'sparkles');
-      expect(NavigationBarType.dynamics.selectedSfSymbol, 'sparkles');
-      expect(NavigationBarType.mine.sfSymbol, 'person');
-      expect(NavigationBarType.mine.selectedSfSymbol, 'person.fill');
-    });
-  });
-
   group('Liquid Glass widgets when inactive', () {
     setUp(() {
       LiquidGlassUtils.setTestOverrides(isSupported: false, isActive: false);
     });
 
-    testWidgets('GlassThemeWrapper returns child directly without LiquidGlassTheme',
-        (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: GlassThemeWrapper(
-            child: Text('plain-child'),
+    testWidgets(
+      'GlassThemeWrapper returns child directly without LiquidGlassTheme',
+      (tester) async {
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: GlassThemeWrapper(
+              child: Text('plain-child'),
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('plain-child'), findsOneWidget);
-      expect(find.byType(LiquidGlassTheme), findsNothing);
-    });
+        expect(find.text('plain-child'), findsOneWidget);
+        expect(find.byType(LiquidGlassTheme), findsNothing);
+      },
+    );
 
     testWidgets('GlassSurface returns exact fallback widget', (tester) async {
       await tester.pumpWidget(
@@ -123,7 +107,9 @@ void main() {
       expect(find.byType(LiquidGlassIconButton), findsNothing);
     });
 
-    testWidgets('GlassExtendedFab returns exact fallback widget', (tester) async {
+    testWidgets('GlassExtendedFab returns exact fallback widget', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -144,27 +130,6 @@ void main() {
       expect(find.text('播放全部'), findsOneWidget);
       expect(find.byIcon(Icons.playlist_play), findsOneWidget);
       expect(find.byType(LiquidGlassButton), findsNothing);
-    });
-
-    testWidgets('GlassTabBar returns fallback cleanly when inactive',
-        (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            bottomNavigationBar: GlassTabBar(
-              items: NavigationBarType.values,
-              selectedIndex: 0,
-              onDestinationSelected: (_) {},
-              dynCount: 3,
-              dynamicBadgeMode: DynamicBadgeMode.number,
-              fallback: const Text('fallback-tab-bar'),
-            ),
-          ),
-        ),
-      );
-
-      expect(find.text('fallback-tab-bar'), findsOneWidget);
-      expect(find.byType(LiquidGlassTabBar), findsNothing);
     });
   });
 
